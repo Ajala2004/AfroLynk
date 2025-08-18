@@ -2,14 +2,12 @@
 import { connectDB } from "@/app/lib/connectMongo";
 import Event from "@/app/models/Event";
 
-export async function GET(
-  request: NextRequest, // ✅ must be NextRequest
-  { params }: { params: { id: string } } // ✅ correct typing for params
-) {
+export async function GET(request: NextRequest, context: any) {
+  const { params } = context; // context.params.id
   try {
     await connectDB();
-
     const event = await Event.findById(params.id);
+
     if (!event) {
       return NextResponse.json({ error: "Event not found" }, { status: 404 });
     }
